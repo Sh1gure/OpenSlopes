@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/assets/icon-192.png" width="82" alt="">
+  <img src="https://raw.githubusercontent.com/Sh1gure/OpenSlopes/main/web/assets/icon-192.png" width="82" alt="">
 </p>
 <h1 align="center">OpenSlopes</h1>
 <p align="center">
@@ -12,7 +12,7 @@
   <a href="https://slopes.shigure.fyi/tracker.html?resort=klinovec"><strong>Try the tracker</strong></a>
 </p>
 
-[![Klínovec resort page with current conditions, trail and lift counts, the seven-day forecast and trail map](docs/screens/klinovec.png)](https://slopes.shigure.fyi/?resort=klinovec)
+[![Klínovec resort page with current conditions, trail and lift counts, the seven-day forecast and trail map](https://raw.githubusercontent.com/Sh1gure/OpenSlopes/main/docs/screens/klinovec.png)](https://slopes.shigure.fyi/?resort=klinovec)
 
 OpenSlopes is an open-source ski and snowboard guide and logbook. The **resort website** answers “What’s open today?” The **tracker** records your runs and keeps them on your device. Both use the same maps. You can browse, record and replay without an account or a private server.
 
@@ -28,7 +28,7 @@ OpenSlopes is an open-source ski and snowboard guide and logbook. The **resort w
 
 | Klínovec · Czechia | Fichtelberg · Germany |
 | :---: | :---: |
-| [![Klínovec with the layer controls open over local terrain and woods](docs/screens/klinovec-layers.png)](https://slopes.shigure.fyi/?resort=klinovec) | [![Fichtelberg with numbered runs, lift lines, contours and open or closed markers](docs/screens/fichtelberg-map.png)](https://slopes.shigure.fyi/?resort=6d58238a76) |
+| [![Klínovec with the layer controls open over local terrain and woods](https://raw.githubusercontent.com/Sh1gure/OpenSlopes/main/docs/screens/klinovec-layers.png)](https://slopes.shigure.fyi/?resort=klinovec) | [![Fichtelberg with numbered runs, lift lines, contours and open or closed markers](https://raw.githubusercontent.com/Sh1gure/OpenSlopes/main/docs/screens/fichtelberg-map.png)](https://slopes.shigure.fyi/?resort=6d58238a76) |
 | 5 m survey, local paths and an optional 2025 aerial photo | Ore Mountains elevation grid and 25 m contours |
 
 Open **Layers** to control trails, lifts, live markers, labels, local details, shading and contours. Zoom in for paths and landmarks or tilt the terrain in **3D**. The build [ranks the available terrain](docs/maps.md#automatic-terrain) by resolution and checks that each grid covers the whole trail and lift network. Both views try the finest complete grid first, then fall back if it cannot load.
@@ -41,7 +41,7 @@ The website captures above show 29 December 2026. Weather by [Open-Meteo](https:
 
 | Start a day · Android | Replay a run · iPhone | Compare runs · Android |
 | :---: | :---: | :---: |
-| ![Czech Android tracker at Klínovec with skiing and snowboarding choices](docs/screens/klinovec/klinovec-android-cs-final.png) | ![iPhone replay with an aerial photo, a recorded route and an elevation chart](docs/screens/klinovec/klinovec-iphone-aerial-replay.png) | ![Android side-by-side comparison of two runs with synchronized playback](docs/screens/klinovec/klinovec-android-laps.png) |
+| ![Czech Android tracker at Klínovec with skiing and snowboarding choices](https://raw.githubusercontent.com/Sh1gure/OpenSlopes/main/docs/screens/klinovec/klinovec-android-cs-final.png) | ![iPhone replay with an aerial photo, a recorded route and an elevation chart](https://raw.githubusercontent.com/Sh1gure/OpenSlopes/main/docs/screens/klinovec/klinovec-iphone-aerial-replay.png) | ![Android side-by-side comparison of two runs with synchronized playback](https://raw.githubusercontent.com/Sh1gure/OpenSlopes/main/docs/screens/klinovec/klinovec-android-laps.png) |
 
 **Take a test run.** Open the [Klínovec tracker](https://slopes.shigure.fyi/tracker.html?resort=klinovec) and choose **Try a sample day**. Six simulated runs let you try the chart, run table and replay without granting location access or adding anything to your logbook. The phone screenshots use simulated rides. See the [illustrated Klínovec tour](docs/klinovec.md) for aerial views, sunlight, meeting points and Watch examples.
 

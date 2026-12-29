@@ -1,0 +1,42 @@
+{
+  "name": "open-slopes",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A local-first GPS ski and snowboard logbook",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/server.mjs",
+    "relay": "node relay/server.mjs",
+    "test:relay": "node tests/browser-relay.mjs",
+    "test:relay:tls": "node tests/relay-https.mjs",
+    "build": "node tools/build.mjs && node tools/review-gallery.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node tests/browser.mjs",
+    "test:protocol": "node tests/protocol.mjs",
+    "test:maps": "node tests/atlas.mjs",
+    "test:features": "node tests/browser-auto-ops.mjs && node tests/browser-klinovec.mjs && node tests/browser-arrivals.mjs && node tests/browser-laps.mjs && node tests/browser-gaps.mjs && node tests/browser-czech.mjs && node tests/browser-bulletins.mjs && node tests/browser-ortho.mjs && node tests/browser-sun.mjs && node tests/browser-maps.mjs && node tests/browser-display.mjs && node tests/browser-support.mjs && node tests/browser-fitness.mjs && node tests/browser-native.mjs && node tests/browser-watch.mjs",
+    "test:migration": "node tests/browser-migration.mjs",
+    "test:sharing": "node tests/browser-radio.mjs && node tests/browser-nearby.mjs && node tests/browser-social.mjs && node tests/browser-backup.mjs",
+    "test:review": "node tests/review.mjs && node tests/gallery.mjs",
+    "test:all": "npm run build && npm test && npm run test:maps && npm run test:site && npm run test:ui && npm run test:features && npm run test:migration && npm run test:sharing && npm run test:relay && npm run test:relay:tls && npm run test:review",
+    "public": "node relay/public.mjs",
+    "test:site": "node tests/website.mjs && node tests/browser-feed-relay.mjs && node tests/website-feeds.mjs && node tests/website-discovery.mjs && node tests/website-browse.mjs && node tests/website-upgrade.mjs",
+    "serve": "node tools/server.mjs --dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.64.1",
+    "pngjs": "5.0.0"
+  },
+  "dependencies": {
+    "base64-js": "1.5.1",
+    "fflate": "0.8.2",
+    "jsqr": "1.4.0",
+    "qrcode": "1.5.4",
+    "tweetnacl": "1.0.3"
+  }
+}

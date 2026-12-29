@@ -1,0 +1,113 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {FriendMesh,DAY,LIVE_AGE,PIN_AGE,shareRows} from '../web/app/mesh.js';
+import {Post,linkFor,readLink,offer,checkOffer,makeRequest,openRequest,decide,openDecision,waitingSlot} from '../web/app/post.js';
+import {Mailboxes} from '../relay/mail.mjs';
+
+const now=Date.now(),kl='bcdeff232b',fichtel='6d58238a76';
+const fix={t:now,lat:50.3962,lon:12.96797,acc:8};
+const peers=()=>{
+  const a=new FriendMesh(),b=new FriendMesh(),f=a.add(b.id,'B'),g=b.add(a.id,'A');
+  return {a,b,f,g,left:new Post(a),right:new Post(b)};
+};
+test('invitations bind the request and decision to the correct ID and expire',()=>{
+  const {a,b}=peers(),third=new FriendMesh();
+  const link=offer(a,'friend','Karolína',null,now);
+  assert.deepEqual(readLink(linkFor(link)),link);
+  assert.deepEqual(checkOffer(readLink(linkFor(link,'https://ski.example/test/ui?query=1')),b.id,now),link);
+  assert.throws(()=>checkOffer(link,a.id,now));
+  const req=makeRequest(b,link,'Adam',now);
+  assert.equal(req.item.slot,waitingSlot(link,true));
+  assert.deepEqual(openRequest(a,link,readLink(linkFor(req)).item,now),{name:'Adam',id:b.id,t:now});
+  assert.ok(!req.item.body.includes(b.id)&&!req.item.body.includes('Adam'));
+  assert.throws(()=>openRequest(third,link,req.item,now));
+  assert.throws(()=>openRequest(a,{...link,key:offer(a,'friend','Other').key},req.item,now));
+  for(const accept of [true,false]){
+    const {item}=decide(a,link,b.id,accept,now+1);
+    assert.equal(item.slot,waitingSlot(link,false));
+    assert.equal(openDecision(b,link,item,now+2),accept);
+    assert.throws(()=>openDecision(third,link,item,now+2));
+    assert.throws(()=>openDecision(b,link,item,now+7*DAY));
+  }
+});
+test('a relay acceptance is not a peer receipt, withdrawals supersede old copies',async()=>{
+  const {a,b,left,right}=peers(),dir=mkdtempSync(join(tmpdir(),'os-post-'));
+  try{
+    const path=join(dir,'latest');
+    let boxes=new Mailboxes(path,now);
+    const install=async(id,p)=>{assert.equal(id,a.id);received=p;};
+    let received;
+    assert.equal(left.snapshot(b.id,{},now),undefined);
+    const data={days:[['2026-12-28',kl,0,9,14229,2050,0,1334]],caption:'Štikovka'};
+    const w=left.snapshot(b.id,data,now);
+    assert.equal(left.status(b.id,now),'Pending');
+    const json=JSON.stringify(w.item);
+    for(const k of [a.id,b.id,kl,'Štikovka','2026-12-28','14229'])assert.ok(!json.includes(k));
+    assert.deepEqual(boxes.run({read:[],write:[w.item]},now).stored,[w.item.slot]);
+    boxes=new Mailboxes(path,now+1);left.mark(w);
+    assert.equal(left.status(b.id,now+1),'Awaiting receipt');
+    const [target]=right.wants(a.id);
+    const reply=boxes.run({read:[{slot:target.slot,t:target.t}],write:[]},now+2);
+    const item=reply.items[0];
+    await assert.rejects(right.receive(target,{...item,t:now+1},install,now+2));
+    assert.equal(received,undefined);
+    assert.ok(await right.receive(target,item,install,now+2));assert.deepEqual(received,data);
+    assert.equal(await right.receive(target,item,install,now+3),false);
+    const receipt=right.snapshot(a.id,{},now+4);
+    right.mark(receipt);
+    await left.receive(left.wants(b.id)[0],receipt.item,()=>{},now+5);
+    assert.equal(left.status(b.id,now+5),'Delivered');
+    assert.equal(left.snapshot(b.id,data,now+6),undefined);
+    const clear=left.snapshot(b.id,{},now+7);
+    await right.file(clear.item,[a.id],install,now+8);assert.deepEqual(received,{});
+    assert.equal(await right.file(item,[a.id],install,now+9),false);
+    boxes.sweep(now+7*DAY);
+    assert.equal(boxes.headers.size,0);
+    assert.throws(()=>boxes.run({read:[],write:[{...item,gps:fix}]},now));
+    assert.throws(()=>boxes.run({read:[],write:[{...item,expires:now+8*DAY}]},now));
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('same-resort gates require mutual fresh check-ins and an exact local fix on both transports',async()=>{
+  const {a,b,f,g,left,right}=peers();
+  f.same=true;
+  assert.throws(()=>a.grant(f,'ride',true,fix,now));
+  f.broadcast=g.broadcast=true;
+  a.grant(f,'ride',true,fix,now);
+  a.here=[kl,now,now-30000];b.here=[fichtel,now,now-20000];
+  assert.equal(a.internetBatch(fix,'ride',now).write.length,0);
+  assert.equal(a.internetPlan('ride',now),null);
+  const x=b.build([],fix,'other',now);
+  assert.ok(a.accept(x,now));assert.equal(a.sameResort(f,now),false);
+  b.accept(a.build([],fix,'ride',now),now);
+  assert.equal(g.position,null);
+  assert.equal(a.internetBatch(fix,'ride',now).write.length,0);
+  b.here=[kl,now+10,now-20000];
+  const r=right.beacon(g,b.here,now+10);
+  await left.receive(left.wants(b.id)[1],r.item,()=>{},now+11);
+  assert.ok(a.sameResort(f,now+11));
+  assert.equal(a.internetBatch({...fix,t:now+1},'ride',now+11).write.length,0);
+  const sent=a.internetBatch(fix,'ride',now+12);
+  assert.equal(sent.write.length,1);assert.ok(b.acceptInternet(sent.write,now+12));
+  assert.deepEqual(g.position,[now,fix.lat,fix.lon,fix.acc]);
+  assert.equal(a.recordingPlan([],'ride').friends[0].ride,null);
+  assert.equal(a.sameResort(f,now+LIVE_AGE+11),false);
+  assert.equal(a.internetBatch(fix,'ride',now+LIVE_AGE+11).write.length,0);
+  b.prune(now+PIN_AGE);assert.equal(g.position,null);
+  const cold=new FriendMesh(a.exportState());assert.equal(cold.here,null);assert.ok(!cold.get(b.id).beacon);
+});
+test('the radio acknowledges received summaries and never shares an out-of-trip day',()=>{
+  const {a,b,f,g}=peers(),day={date:'2026-12-28',sport:'ski',areaId:kl,summary:{runs:2,vertical:450,distance:3000,moving:1100,top:25}};
+  f.share=true;f.daySpeed=false;
+  const packet=a.build([day],null,null,now);assert.equal(f.delivery.state,'pending');
+  assert.ok(b.accept(packet,now));assert.equal(g.days[0][6],0);
+  a.accept(b.build([],null,null,now+10),now+11);
+  assert.equal(f.delivery.state,'delivered');
+  f.temp={begins:now,expires:now+DAY,start:day.date,end:day.date,areas:[kl]};
+  const rows=[g.days[0],['2026-12-29',kl,0,2,3000,450,0,1100],[day.date,fichtel,0,2,3000,450,0,1100]];
+  assert.deepEqual(shareRows(f,rows,now),[g.days[0]]);
+  assert.deepEqual(shareRows(f,rows,now+DAY),[]);
+  assert.equal(a.recordingPlan([day],'ride').friends[0].share,false);
+});

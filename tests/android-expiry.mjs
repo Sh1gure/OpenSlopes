@@ -1,0 +1,70 @@
+// On a disposable emulator with a clean debug install. No clock change,
+// GPS privilege or radio permission is needed by the receiving phone.
+import { connect,app } from './android-device.mjs';
+import { relayServer } from '../relay/server.mjs';
+import { FriendMesh } from '../web/app/mesh.js';
+import { randomBytes } from 'node:crypto';
+import { publishOldFix } from './expiry.mjs';
+import assert from 'node:assert/strict';
+import { setTimeout as wait } from 'node:timers/promises';
+
+const serial=process.argv[2];
+let device=await connect(serial);
+const {adb,shell}=device;
+const peer=new FriendMesh(),token=randomBytes(32).toString('base64url');
+const server=relayServer({token});
+await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
+const port=server.address().port,tunnel='tcp:'+port,origin='http://127.0.0.1:'+port;
+try{
+  adb('reverse',tunnel,tunnel);
+  shell('svc','power','stayon','true');
+  assert.doesNotMatch(shell('dumpsys','package',app),/(BLUETOOTH_(ADVERTISE|SCAN|CONNECT)|ACCESS_(FINE|COARSE)_LOCATION): granted=true/);
+  const {click,page}=device;
+  await click('friends');await click('myId');
+  const id=await page.locator('#publicId').inputValue();
+  peer.add(id,'Android');
+  await click('close');
+  assert.equal(await page.locator('.contact').count(),0);
+  await click('addFriend');
+  await page.fill('input[name=name]','Finn');await page.fill('#friendCode',peer.id);
+  await page.locator('#newFriend [type=submit]').click();
+  await page.locator('.contact').waitFor();
+  await click('internet');
+  await page.fill('#invite',origin+'#'+token);
+  await page.locator('#connectRelay [type=submit]').click();
+  await device.seen('Last sync at','.internet .relay-state');
+  const {t,expires}=await publishOldFix(peer,{origin,token});
+  await click('syncOnline');await device.seen('Last known','.contact');
+  assert.equal(Date.parse(await page.getAttribute('.pin-badge','datetime')),t);
+  assert.deepEqual(device.errors,[]);
+  console.log('The Android client kept the original Klínovec GPS time on delivery.');
+  server.close();server.closeAllConnections();
+  await device.close();
+  shell('am','force-stop',app);
+  shell('am','start','-W','-n',app+'/.MainActivity');
+  await wait(2300);
+  device=await connect(serial);
+  await device.click('friends');await device.seen('Last known','.contact');
+  assert.equal(Date.parse(await device.page.getAttribute('.pin-badge','datetime')),t);
+  await device.click('peer');await device.seen('Pařezovka');
+  await device.shot('near-expiry');await device.click('friendMap');
+  const label=device.page.locator('#friendLabels button.old');
+  await label.filter({hasText:'Last known'}).waitFor();
+  await device.seen('Krušné hory','.panel');
+  await device.shot('last-known');
+  assert.ok(Date.now()<expires&&await label.isVisible());
+  console.log('Offline restart and amber Klínovec label passed with',expires-Date.now(),'ms remaining.');
+  await label.waitFor({state:'detached',timeout:52000});
+  const late=Date.now()-expires;
+  console.log('Offline Android expiry check',late,'ms after original expiry.');
+  assert.ok(late>=-1000&&late<10000);
+  await device.shot('expired');
+  await device.click('friends');
+  await device.click('peer');await device.seen('Share my position');
+  assert.equal(await device.page.locator('[data-act=friendMap],[data-act=clearPin]').count(),0);
+  assert.deepEqual(device.errors,[]);
+  console.log('Expired pin removed offline from map, contacts and profile.');
+}finally{
+  server.close();await device.close().catch(()=>{});
+  adb('reverse','--remove',tunnel);
+}

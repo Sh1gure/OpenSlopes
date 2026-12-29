@@ -1,0 +1,276 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "Activity": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktivita"
+          }
+        }
+      }
+    },
+    "Check conditions at a resort": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zjistit podmínky v areálu"
+          }
+        }
+      }
+    },
+    "Day ID": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID dne"
+          }
+        }
+      }
+    },
+    "Find a resort": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najít areál"
+          }
+        }
+      }
+    },
+    "Find a ski resort": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najít lyžařský areál"
+          }
+        }
+      }
+    },
+    "Finish and review": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukončit a zkontrolovat"
+          }
+        }
+      }
+    },
+    "Get day stats": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistiky dne"
+          }
+        }
+      }
+    },
+    "Get ski day stats": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Získat statistiky dne"
+          }
+        }
+      }
+    },
+    "Open resort conditions": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit podmínky v areálu"
+          }
+        }
+      }
+    },
+    "Open resort map": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít mapu areálu"
+          }
+        }
+      }
+    },
+    "Open-Meteo": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-Meteo"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozastavit"
+          }
+        }
+      }
+    },
+    "Pause recording": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozastavit záznam"
+          }
+        }
+      }
+    },
+    "Pause recording on Apple Watch": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozastavit záznam na Apple Watch"
+          }
+        }
+      }
+    },
+    "Record on Apple Watch": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahrávat na Apple Watch"
+          }
+        }
+      }
+    },
+    "Resort conditions": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podmínky v areálu"
+          }
+        }
+      }
+    },
+    "Resort map": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa areálu"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokračovat"
+          }
+        }
+      }
+    },
+    "Resume recording": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokračovat v záznamu"
+          }
+        }
+      }
+    },
+    "Resume recording on Apple Watch": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokračovat v záznamu na Apple Watch"
+          }
+        }
+      }
+    },
+    "Ski resort": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyžařský areál"
+          }
+        }
+      }
+    },
+    "Skiing": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyžování"
+          }
+        }
+      }
+    },
+    "Snowboarding": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snowboarding"
+          }
+        }
+      }
+    },
+    "Start a ski day": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahájit lyžařský den"
+          }
+        }
+      }
+    },
+    "Start recording": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spustit záznam"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

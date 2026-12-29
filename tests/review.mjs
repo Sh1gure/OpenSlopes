@@ -1,0 +1,34 @@
+import {engine,reviewFile} from './review-browser.mjs';
+import assert from 'node:assert/strict';
+const browser=await engine.launch();
+try{
+  const page=await browser.newPage({viewport:{width:1366,height:900},timezoneId:'Europe/Prague'});
+  const errors=[],network=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',req=>{if(/^https?:/.test(req.url()))network.push(req.url());});
+  await page.context().setOffline(true);
+  await page.goto(reviewFile('OpenSlopes-Klinovec.html'));
+  await page.locator('.ore .name').filter({hasText:'Klínovec'}).waitFor();
+  const click=key=>page.locator('[data-act="'+key+'"]:visible').first().click();
+  await click('layers');
+  await page.locator('#sheet [data-value=aerial]').click();
+  await page.locator('#sheet [data-value=aerial][aria-checked=true]').waitFor();
+  await click('close');
+  await page.locator('#sourceLabel').filter({hasText:'Ortofoto 2025'}).waitFor();
+  await click('layers');await click('sunSimulator');
+  await page.fill('#sunDate','2026-12-28');await page.fill('#sunTime','10:00');
+  await page.locator('#osForm [type=submit]').click();
+  await page.locator('#sunSlider').press('ArrowRight');
+  await page.locator('#sunMoment').filter({hasText:'10:15 UTC+1'}).waitFor();
+  await click('sunOff');await page.locator('#sunBar').waitFor({state:'hidden'});
+  await page.locator('[data-act=sample]').click();
+  await page.locator('#scrub').waitFor();
+  await page.locator('[data-act=runTable]').click();
+  assert.equal(await page.locator('#runTable tbody tr').count(),6);
+  await page.locator('#sheet [data-act=close]').click();await page.locator('[data-act=back]').click();
+  await page.locator('.ore').waitFor();await page.locator('[data-act=areas]').click();
+  await page.fill('#areaQuery','Rozhledna Klinovec');
+  await page.locator('[data-act=searchHit]').filter({hasText:'Rozhledna Klínovec'}).waitFor();
+  assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
+  console.log('Offline file opens Klínovec aerial and sunlight layers, replays all six runs and searches landmarks without a network.');
+}finally{await browser.close();}

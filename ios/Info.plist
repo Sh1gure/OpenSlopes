@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key>
+  <string>$(PRODUCT_NAME)</string>
+  <key>CFBundleIdentifier</key>
+  <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>OpenSlopes uses GPS to find you on the map and record ski runs, including with the screen locked during a recording.</string>
+  <key>CFBundleVersion</key>
+  <string>$(CURRENT_PROJECT_VERSION)</string>
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>location</string>
+    <string>bluetooth-central</string>
+    <string>bluetooth-peripheral</string>
+  </array>
+  <key>CFBundleExecutable</key>
+  <string>$(EXECUTABLE_NAME)</string>
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>CFBundleDisplayName</key>
+  <string>OpenSlopes</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>NSCameraUsageDescription</key>
+  <string>Scan a friend’s ID or invitation for you to review.</string>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>Connect to your heart-rate monitor or exchange encrypted day summaries and optional positions with friends when you enable Bluetooth sync.</string>
+  <key>UILaunchScreen</key>
+  <dict/>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>UISupportedInterfaceOrientations~ipad</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>CFBundleShortVersionString</key>
+  <string>$(MARKETING_VERSION)</string>
+  <key>NSHealthShareUsageDescription</key>
+  <string>Read the workouts, measured energy and heart rate you choose to see in your ski log.</string>
+  <key>NSHealthUpdateUsageDescription</key>
+  <string>Save workouts you choose to Apple Health, including available distance and active energy.</string>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeRole</key>
+      <string>Viewer</string>
+      <key>CFBundleURLName</key>
+      <string>org.openslopes.openslopes</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>openslopes</string>
+      </array>
+    </dict>
+  </array>
+  <key>NSSupportsLiveActivities</key>
+  <true/>
+</dict>
+</plist>

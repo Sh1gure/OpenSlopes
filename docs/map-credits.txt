@@ -1,0 +1,109 @@
+OpenSlopes offline maps · December 2026
+
+Ski areas, trails and lifts
+
+OpenSkiData / OpenSkiMap.org. Map contributions © OpenStreetMap contributors under the Open Database License (ODbL) 1.0. Additional ski area records from Skimap.org, place names from Who’s On First and profile elevations © Mapterhorn.
+
+The modified catalog and piste database are offered under ODbL 1.0. The source archive includes the complete compressed derivative, the importer and decoding source. Counts include connectors and shared trails.
+
+https://www.openskidata.org/
+https://openskimap.org/
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://skimap.org/
+https://whosonfirst.org/docs/licenses/
+https://mapterhorn.com/attribution/
+
+Shaded terrain and estimated heights
+
+Mapzen Terrain Tiles, via AWS Open Data. OpenSlopes crops, interpolates, quantizes and shades the bundled grids. The following credits cover the regions where each source is used.
+
+• Global SRTM and GMTED2010, and US 3DEP (formerly NED), courtesy of the U.S. Geological Survey. Global ETOPO1 from NOAA.
+• EU-DEM uses Copernicus data and information funded by the European Union.
+• Austrian DGM terrain © offene Daten Österreichs.
+• Canadian material is used under the Open Government Licence – Canada.
+• Norway © Kartverket.
+• UK © Environment Agency copyright and/or database right 2015. All rights reserved.
+• Australia © Commonwealth of Australia (Geoscience Australia) 2017.
+• New Zealand © Crown copyright 2011, Land Information New Zealand and the New Zealand Government. All rights reserved.
+• Mexico uses INEGI’s 2016 Continental Relief data.
+• ArcticDEM was created from DigitalGlobe, Inc. imagery, funded by the National Science Foundation under awards 1043681, 1559691 and 1542736.
+
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/data-sources.md
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+https://open.canada.ca/en/open-government-licence-canada
+
+Map and elevation data have their own licensing terms. The software license applies to the app code.
+
+Detailed local layers and search
+
+Roads, connecting paths, facilities, woods, resort and trail search, and the supplemental Hranice lifts and ski area boundaries use © OpenStreetMap contributors, ODbL 1.0. Regional extracts provided by Geofabrik. Changes include filtering, simplification, spatial indexing and combining connected sectors. See tools/local_features.py, tools/ore_additions.py and tools/index_maps.py. Names and map detail can differ from operator reports.
+https://www.openstreetmap.org/copyright
+https://download.geofabrik.de/
+
+The Klínovec terrain layer is derived from ČÚZK, DMR 5G, December 2026. Projected point measurements were aggregated to a 5 m grid and blended with the Mapzen layer at the edge. Height and slope estimates are approximate.
+https://geoportal.cuzk.gov.cz/
+https://atom.cuzk.gov.cz/DMR5G-ETRS89/DMR5G-ETRS89.xml
+https://creativecommons.org/licenses/by/4.0/
+
+Snow readings for Klínovec, Měděnec and Jelení, and historical reference data for Klínovec and Měděnec, are derived from open data of the Czech Hydrometeorological Institute (ČHMÚ). OpenSlopes calculates daily medians from 1991–2020 observations with at least ten years of data. Water measurements can use a reading within three days.
+https://opendata.chmi.cz/meteorology/climate/
+https://creativecommons.org/licenses/by/4.0/
+
+The globe uses public domain land outlines from Natural Earth.
+https://www.naturalearthdata.com/
+Regional satellite imagery, when selected, is MODIS Terra imagery from NASA EOSDIS GIBS.
+https://www.earthdata.nasa.gov/eosdis/science-system-description/eosdis-components/gibs
+
+Weather model data by Open-Meteo. The free weather service is limited to non-commercial use. Check the service terms for other use.
+https://open-meteo.com/en/terms
+https://creativecommons.org/licenses/by/4.0/
+
+Klínovec operations, ski pass information and local directory
+https://klinovec.cz/
+https://klinovec.cz/mapa/
+https://klinovec.cz/aktualne-z-klinovce/
+https://klinovec.cz/propojeny-interskiregion/
+https://www.horskasluzba.cz/cz/oblasti/krusne-hory
+
+Aerial photography and local time
+
+Ortofoto ČR (INSPIRE Orthoimagery) © ČÚZK, Zeměměřický úřad, 2025, CC BY 4.0. OpenSlopes merges nine survey tiles around Klínovec, transforms the coordinate reference system, crops, resamples, masks edges and compresses the result. The image shows the landscape at the time of survey.
+https://ags.cuzk.gov.cz/opendata/
+https://atom.cuzk.gov.cz/OI/OI.xml
+https://creativecommons.org/licenses/by/4.0/
+
+Time zones for resort centers are derived from Timezone Boundary Builder by Evan Siroky, using geo-tz 8.1.11 and © OpenStreetMap contributors. The derived lookup web/app/resort-zones.json is offered under ODbL 1.0.
+https://github.com/evansiroky/node-geo-tz
+https://github.com/evansiroky/timezone-boundary-builder
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Optional avalanche forecasts
+
+Forecast area boundaries from EAWS, CC0 1.0. OpenSlopes selects and intersects regions with map positions and routes.
+https://regions.avalanches.org/
+https://gitlab.com/eaws/eaws-regions/-/raw/master/LICENSE
+
+Czech forecasts © Horská služba ČR, CC BY-SA 4.0. The selected, reformatted Czech bulletin fields and their adaptations are available on the same terms. OpenSlopes does not supply a rating for Klínovec.
+https://www.horskasluzba.cz/cz/pocasi-na-horach/lavinova-predpoved
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Swiss forecasts and IMIS station data © WSL Institute for Snow and Avalanche Research SLF. Selected measurements, bulletin fields and map overlays are reformatted for the app. Consult the originating service for current information.
+https://www.slf.ch/en/services-and-products/slf-data-service/
+https://creativecommons.org/licenses/by/4.0/
+
+Forecasts from the Avalanche Warning Services of Tyrol, Carinthia, the Autonomous Province of Bolzano and the Autonomous Province of Trento. Issuers are identified with the corresponding forecast. OpenSlopes selects and displays reported values and area boundaries.
+https://avalanche.report/content/more/open-data/en.html
+https://creativecommons.org/licenses/by/4.0/
+
+United States avalanche centers via Avalanche.org, for authorized use only.
+https://api.avalanche.org/
+
+Optional Canadian snow and water records
+
+Province of British Columbia, Environmental Monitoring and Analysis Branch. Contains information licensed under the Open Government Licence – British Columbia. OpenSlopes selects station records and calculates local comparisons, including median snow water equivalent where available.
+https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc
+https://catalogue.data.gov.bc.ca/dataset/current-season-automated-snow-weather-station-data
+https://catalogue.data.gov.bc.ca/dataset/archive-automated-snow-weather-station-data
+https://catalogue.data.gov.bc.ca/dataset/automated-snow-weather-station-locations

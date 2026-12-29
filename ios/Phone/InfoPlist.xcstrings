@@ -1,0 +1,91 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSlopes uses GPS to find you on the map and record ski runs, including with the screen locked during a recording."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenSlopes používá GPS pro zobrazení vaší polohy na mapě a záznam jízd. Záznam pokračuje i se zamčenou obrazovkou."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the workouts, measured energy and heart rate you choose to see in your ski log."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z aplikace Zdraví načteme vybrané tréninky, naměřenou energii a tep, abyste je mohli sledovat v lyžařském deníku."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save workouts you choose to Apple Health, including available distance and active energy."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do aplikace Zdraví uložíme vybrané tréninky včetně dostupných údajů o vzdálenosti a aktivní energii."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan a friend’s ID or invitation for you to review."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naskenujte ID přítele nebo pozvánku a před přijetím ji zkontrolujte."
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to your heart-rate monitor or exchange encrypted day summaries and optional positions with friends when you enable Bluetooth sync."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojte snímač tepu. Pokud zapnete synchronizaci přes Bluetooth, můžete si s přáteli vyměňovat šifrované souhrny dnů a volitelně i polohu."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

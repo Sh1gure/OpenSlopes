@@ -1,0 +1,35 @@
+{$RELAY_DOMAIN} {
+	@mountain {
+		path /mountain/*
+		method GET HEAD OPTIONS
+	}
+	handle @mountain {
+		reverse_proxy relay:8787 {
+			header_up -Cookie
+			header_up -Authorization
+		}
+	}
+	handle /v1/sync {
+		request_body {
+			max_size 20480
+		}
+		reverse_proxy relay:8787
+	}
+	@vault path /v2/account /v2/vault
+	handle @vault {
+		request_body {
+			max_size 14MB
+		}
+		reverse_proxy backups:8787
+	}
+	@friends path /v2/mail /v2/reports /v2/source
+	handle @friends {
+		request_body {
+			max_size 6MB
+		}
+		reverse_proxy relay:8787
+	}
+	handle {
+		respond 404
+	}
+}

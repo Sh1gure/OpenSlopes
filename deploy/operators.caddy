@@ -1,0 +1,60 @@
+# Caddy 2.11+. Only the five listed resort keys and literal destinations are used.
+# No query string, client headers, forwarded address, cookies or request body.
+(openslopes-operator) {
+	reverse_proxy /mountain/{args[0]} https://{args[1]} {
+		method GET
+		rewrite {args[2]}?
+		header_up -*
+		header_up Host {args[1]}
+		header_up User-Agent "OpenSlopes (public ski area status)"
+		header_up Accept "text/html"
+		# Some operators return an error document unless a language is requested.
+		header_up Accept-Language "en-US,en;q=0.8,cs;q=0.6"
+		header_up Accept-Encoding identity
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 15s
+			read_timeout 20s
+			compression off
+		}
+
+		# Never pass through cookies, redirections or a publisher's executable HTML.
+		header_down -*
+		@encoded header Content-Encoding *
+		handle_response @encoded {
+			respond 502
+		}
+		@success status 200
+		handle_response @success {
+			copy_response
+		}
+		handle_response {
+			respond 502
+		}
+	}
+}
+
+(openslopes-operators) {
+	handle /mountain/* {
+		route {
+			header {
+				Content-Type "text/plain; charset=utf-8"
+				Cache-Control no-store
+				Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; sandbox"
+				X-Content-Type-Options nosniff
+				Referrer-Policy no-referrer
+			}
+			@write not method GET
+			header @write Allow GET
+			respond @write 405
+
+			# Keep just the first import for a Klínovec-only deployment.
+			import openslopes-operator bcdeff232b klinovec.cz /aktualne-z-klinovce/
+			import openslopes-operator 19291bcc85 www.whistlerblackcomb.com /the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+			import openslopes-operator 88a22ba234 www.vail.com /the-mountain/mountain-conditions/terrain-and-lift-status
+			import openslopes-operator 27206747b0 www.breckenridge.com /the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+			import openslopes-operator 3dad9d62b1 www.parkcitymountain.com /the-mountain/mountain-conditions/terrain-and-lift-status
+			respond 404
+		}
+	}
+}

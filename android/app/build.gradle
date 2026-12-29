@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+dependencies {
+    implementation 'androidx.javascriptengine:javascriptengine:1.1.1'
+}
+android {
+    namespace 'org.openslopes.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'org.openslopes.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 3
+        versionName '0.3.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        // An installable, non-debuggable local build. Never distribute a key.
+        // The release variant is left unsigned for the distributor's own key.
+        local {
+            initWith release
+            debuggable false
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/web'))
+}
+
+// The standalone file is generated with npm run build from the parent directory.
+tasks.register('copyWeb',Copy) {
+    def html = file('../../dist/phone/OpenSlopes.html')
+    def worker = file('../../dist/recording-mesh.js')
+    doFirst {
+        if (!html.exists() || !worker.exists()) throw new GradleException('Run npm ci and npm run build in OpenSlopes first.')
+    }
+    from html, worker, file('../../dist/phone/public-patterns.txt')
+    from('../../web/maps') {
+        include '*.gz'
+        into 'maps'
+        rename { name -> name.replace('.gz','.bin') }
+    }
+    into layout.buildDirectory.dir('generated/web')
+}
+tasks.named('preBuild').configure { dependsOn 'copyWeb' }

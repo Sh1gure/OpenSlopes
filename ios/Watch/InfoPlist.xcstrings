@@ -1,0 +1,57 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record your runs with Watch GPS, including when you lower your wrist during a recording."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPS hodinek zaznamená vaše jízdy i v případě, že během záznamu spustíte zápěstí."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the workouts, measured energy and heart rate you choose to see in your ski log."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z aplikace Zdraví načteme vybrané tréninky, naměřenou energii a tep, abyste je mohli sledovat v lyžařském deníku."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save workouts you choose to Apple Health, including available distance and active energy."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do aplikace Zdraví uložíme vybrané tréninky včetně dostupných údajů o vzdálenosti a aktivní energii."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

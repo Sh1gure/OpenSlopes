@@ -1,0 +1,27 @@
+# Serve only the unpacked web build. See docs/static-site.md for hostname setup.
+import operators.caddy
+
+{$SLOPES_SITE:http://127.0.0.1:8080} {
+	bind {$SLOPES_BIND:127.0.0.1}
+	import openslopes-operators
+
+	@public path / /index.html /privacy.html /tracker.html /app/* /assets/* /maps/* /manifest.webmanifest /style.css /mountain.css /sw.js
+	handle @public {
+		root * "{$SLOPES_ROOT:/srv/openslopes/site}"
+		header {
+			Cache-Control no-cache
+			X-Content-Type-Options nosniff
+			Referrer-Policy no-referrer
+			Permissions-Policy "geolocation=(self)"
+			Content-Security-Policy "default-src 'self'; connect-src 'self' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+		}
+		encode zstd gzip
+		file_server {
+			hide .env .git
+		}
+	}
+
+	handle {
+		respond 404
+	}
+}

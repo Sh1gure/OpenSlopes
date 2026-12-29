@@ -1,0 +1,58 @@
+services:
+  relay:
+    image: node:24-alpine
+    user: "${RELAY_USER:?Run setup.mjs with your public HTTPS address}"
+    restart: unless-stopped
+    working_dir: /srv
+    command: ["node", "server.mjs"]
+    environment:
+      RELAY_BIND: 0.0.0.0
+      PUBLIC_FEEDS: "${PUBLIC_FEEDS:-0}"
+      AVALANCHE_ORG_PERMISSION: "${AVALANCHE_ORG_PERMISSION:-0}"
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    volumes:
+      - ./server.mjs:/srv/server.mjs:ro
+      - ./mail.mjs:/srv/mail.mjs:ro
+      - ./vault.mjs:/srv/vault.mjs:ro
+      - ./mountain.mjs:/srv/mountain.mjs:ro
+      - ./sources.mjs:/srv/sources.mjs:ro
+      - ./data:/srv/data
+  backups:
+    image: node:24-alpine
+    user: "${RELAY_USER:?Run setup.mjs with your public HTTPS address}"
+    restart: unless-stopped
+    working_dir: /srv
+    command: ["node", "server.mjs"]
+    environment:
+      RELAY_BIND: 0.0.0.0
+      BACKUP_ONLY: "1"
+      BACKUP_DIR: /store
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    volumes:
+      - ./server.mjs:/srv/server.mjs:ro
+      - ./vault.mjs:/srv/vault.mjs:ro
+      - ./mail.mjs:/srv/mail.mjs:ro
+      - ./mountain.mjs:/srv/mountain.mjs:ro
+      - ./sources.mjs:/srv/sources.mjs:ro
+      - ./data/token:/srv/data/token:ro
+      - ./backups:/store
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [relay, backups]
+    environment:
+      RELAY_DOMAIN: "${RELAY_DOMAIN:?Run setup.mjs with your public HTTPS address}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - config:/config
+volumes:
+  certificates:
+  config:

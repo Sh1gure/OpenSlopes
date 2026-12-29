@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Check mountain weather, upcoming snowfall, lift and trail reports and ski maps. Explore Klínovec and thousands of ski areas worldwide.">
+  <title>OpenSlopes · Mountain conditions</title>
+  <link rel="icon" href="./assets/icon.svg">
+  <link rel="preload" href="./assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./mountain.css">
+  <script type="module" src="./app/resort.js"></script>
+</head>
+<body>
+  <header id="mast"><div class="page" id="bar"></div></header>
+  <main class="page" id="content">
+    <article id="summit">
+      <div id="cover"></div>
+      <div class="readings">
+        <div id="now" aria-live="polite"></div>
+        <div id="openings" aria-live="polite"></div>
+      </div>
+    </article>
+    <section id="outlook" aria-labelledby="outlook-title"></section>
+    <section id="terrain">
+      <section id="report" aria-labelledby="report-title"></section>
+      <section id="trails" aria-labelledby="map-title">
+        <div id="map-titlebar"></div>
+        <div id="viewport">
+          <canvas id="map" tabindex="0"></canvas>
+          <div id="controls"></div>
+          <div id="credits"><span id="sourceLabel"></span><a href="./assets/NOTICES.txt" target="_blank" rel="noopener">© OpenStreetMap contributors · OpenSkiMap</a></div>
+          <div id="map-loading" role="status"></div>
+        </div>
+        <div id="picked"></div>
+      </section>
+    </section>
+    <section id="plan"></section>
+    <div id="problem" role="alert" hidden></div>
+    <noscript>Enable JavaScript for the forecast and interactive map. <a href="https://klinovec.cz/aktualne-z-klinovce/">Klínovec official report ↗</a></noscript>
+  </main>
+  <footer class="page" id="footer"><a href="./privacy.html">Privacy policy</a></footer>
+</body>
+</html>

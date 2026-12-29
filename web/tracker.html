@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Record ski and snowboard days, explore offline maps and replay runs. Share summaries with nearby friends if you choose.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>OpenSlopes</title>
+  <link rel="icon" href="./assets/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header id="bar"></header>
+  <main>
+    <section id="mapView" aria-label="Ski map">
+      <canvas id="map" aria-label="Trail map. Pan with arrows, zoom with plus and minus, or press Home to refit." tabindex="0"></canvas>
+      <button type="button" id="meetingLabel" data-act="meeting" hidden></button>
+      <div id="friendLabels"></div>
+      <div id="mapUI"></div>
+      <div id="controls"></div>
+      <button type="button" class="float" id="conditionKey" data-act="ops" hidden></button>
+      <button type="button" class="float" id="terrainKey" data-act="explore" hidden></button>
+      <button type="button" class="float" id="compass" data-act="compass" title="Orientation and heading" aria-label="Orientation and heading"><i>↑</i><b>N</b></button>
+      <aside class="float" id="sunBar" hidden></aside>
+      <div id="legend"></div>
+      <div id="credits"><span id="scale"></span><span id="sourceLabel" hidden></span><button data-act="credits">© OpenStreetMap contributors · OpenSkiMap <span>ⓘ</span></button></div>
+      <div id="loading" role="status">Loading offline map…</div>
+    </section>
+    <section id="page" hidden></section>
+  </main>
+  <div id="mobileNav"></div>
+  <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input id="importFile" type="file" accept=".skiz,.slopes,.gpx,.GPX,.xml,.json,application/gpx+xml,application/json,text/xml" multiple hidden>
+  <input hidden type="file" id="friendFile" accept=".osmesh,.json,application/json">
+  <noscript>OpenSlopes needs JavaScript to draw the offline map and record GPS.</noscript>
+  <script type="module" src="./app/main.js"></script>
+</body>
+</html>

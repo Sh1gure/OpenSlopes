@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f3f6fa">
+  <title>Privacy policy · Ochrana soukromí · OpenSlopes</title>
+  <link rel="icon" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./mountain.css">
+  <style>
+    main{width:min(720px,92%);margin:0 auto 64px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:24px 0}
+    nav a{min-height:44px}
+    .brand img{width:34px}
+    article{scroll-margin:20px}
+    #cs:not(:target),#cs:target~#en{display:none}
+    section{background:white;border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(20px,5vw,44px)}
+    h1{font-size:clamp(27px,6vw,38px);letter-spacing:-.05em;line-height:1.15}
+    h2{margin:28px 0 6px;font-size:19px}
+    time{display:block;color:var(--muted);margin:8px 0 24px;font-size:13px}
+    p{font-size:16px;line-height:1.7;font-weight:500;overflow-wrap:anywhere}
+    p+p{margin-top:12px}
+    p a{display:inline;text-decoration:underline;text-underline-offset:3px}
+    .lead{font-weight:700}
+    .back{margin-top:24px;font-weight:750}
+  </style>
+</head>
+<body>
+  <main>
+    <article id="cs" lang="cs">
+      <nav aria-label="Navigace"><a class="brand" href="./?lang=cs"><img alt="" src="./assets/icon.svg">OpenSlopes</a><a href="#en" lang="en">English</a></nav>
+      <section>
+        <h1>Ochrana soukromí</h1>
+        <time datetime="2026-12-29">Aktualizováno 29. prosince 2026</time>
+        <p class="lead">Na veřejném webu OpenSlopes neshromažďujeme osobní údaje za účelem sledování návštěvníků, analýzy návštěvnosti ani reklamy. Informace o areálech si můžete prohlížet bez účtu a bez sdílení své polohy.</p>
+        <h2>Co zůstává v prohlížeči</h2>
+        <p>Vyhledávání probíhá ve vašem zařízení. Při procházení areálů se zvolené filtry objeví v adrese stránky. Hledaný výraz zůstává v místní historii prohlížeče. Prohlížeč si může pamatovat oblíbené a naposledy zobrazené areály, jazyk, jednotky a poslední předpovědi a hlášení. Nepoužíváme sledovací cookies.</p>
+        <h2>Jak načítáme počasí a stav sjezdovek</h2>
+        <p>Při načítání stránky náš server zpracuje vaši IP adresu a požadovanou adresu stránky nebo hlášení. Na tomto webu nevedeme přístupové záznamy. Při chybě se mohou technické údaje objevit v chybovém záznamu.</p>
+        <p>Prohlížeč načítá předpověď přímo od služby <a href="https://open-meteo.com/en/terms" rel="noreferrer">Open-Meteo</a>. Ta obdrží vaši IP adresu, souřadnice areálu a jeho časové pásmo. Vaši GPS polohu jí neposíláme.</p>
+        <p>Pro Klínovec a vybrané severoamerické areály získává náš server hlášení od provozovatele, aniž by mu předával vaši IP adresu. Pro další evropské areály prohlížeč načítá veřejná hlášení přímo od <a href="https://liftradar.eu/api" rel="noreferrer">LiftRadaru</a> nebo <a href="https://data.skiresort.cz/docs" rel="noreferrer">SkiResortu Černá hora – Pec</a>. Při procházení areálů prohlížeč načítá i přehled hlášení a ověřuje údaje pro viditelné areály. Tyto služby vidí vaši IP adresu a názvy požadovaných souborů, podle kterých lze poznat zobrazené areály. Neposíláme jim vaši GPS polohu ani hledané výrazy.</p>
+        <h2>Volitelný záznam jízd</h2>
+        <p>Veřejný přehled areálů nečte váš deník ani se nepřipojuje k soukromému serveru pro sdílení. Pokud otevřete záznamník, záznamy jízd zůstávají ve vašem zařízení, dokud sami nezvolíte sdílení, export nebo zálohování. Záznam polohy vyžaduje vaše svolení.</p>
+        <h2>Smazání uložených údajů</h2>
+        <p>Uložené údaje můžete smazat v nastavení webu v prohlížeči. Nejdříve si exportujte jízdy, které chcete zachovat. Smazáním údajů webu odstraníte i místní deník a offline mapy.</p>
+        <a class="back" href="./?lang=cs">← Zpět na přehled areálů</a>
+      </section>
+    </article>
+    <article id="en" lang="en">
+      <nav aria-label="Navigation"><a class="brand" href="./"><img alt="" src="./assets/icon.svg">OpenSlopes</a><a href="#cs" lang="cs">Česky</a></nav>
+      <section>
+        <h1>Privacy policy</h1>
+        <time datetime="2026-12-29">Updated 29 December 2026</time>
+        <p class="lead">The public OpenSlopes website does not collect personal data for visitor tracking, analytics or advertising. You can browse resort conditions without an account or sharing your location.</p>
+        <h2>What stays in your browser</h2>
+        <p>Searches run on your device. When you browse resorts, the filters appear in the page address. Search terms stay in your local browser history. Your browser can remember saved resorts, the last resort you viewed, your language and units, and recent forecasts and reports. We use no tracking cookies.</p>
+        <h2>How weather and trail reports load</h2>
+        <p>To deliver pages and reports, our server processes your IP address and the requested web address. We keep no website access logs on this site. Technical details may appear in error logs if something goes wrong.</p>
+        <p>Your browser requests forecasts directly from <a href="https://open-meteo.com/en/terms" rel="noreferrer">Open-Meteo</a>. It receives your IP address and the resort’s coordinates and time zone. We never send it your GPS position.</p>
+        <p>For Klínovec and selected North American resorts, our server fetches reports from the resort without passing on your IP address. For other European resorts your browser can request reports directly from <a href="https://liftradar.eu/api" rel="noreferrer">LiftRadar</a> or <a href="https://data.skiresort.cz/en/docs" rel="noreferrer">SkiResort Černá hora – Pec</a>. While you browse, your browser also loads a directory and checks reports for visible resorts. These services receive your IP address and the requested file names, which can identify the resorts on screen. We never send them your GPS position or search terms.</p>
+        <h2>Optional tracker</h2>
+        <p>The resort guide does not read your logbook or connect to a private relay. If you open the tracker, your activity records stay on your device unless you choose to share, export or back them up. Recording your location requires your permission.</p>
+        <h2>Removing saved data</h2>
+        <p>You can clear this site’s data in your browser settings. Export any rides you want to keep first. Clearing site data also removes the local logbook and offline maps.</p>
+        <a class="back" href="./">← Back to resort conditions</a>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Check ${resort} conditions in ${applicationName}": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "new",
+            "values": [
+              "Check ${resort} conditions in ${applicationName}",
+              "Check ski conditions in ${applicationName}"
+            ]
+          }
+        },
+        "cs": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Zjisti podmínky v areálu ${resort} v aplikaci ${applicationName}",
+              "Zjisti podmínky pro lyžování v aplikaci ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Find a resort in ${applicationName}": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "new",
+            "values": [
+              "Find a resort in ${applicationName}"
+            ]
+          }
+        },
+        "cs": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Najdi lyžařský areál v aplikaci ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Finish my ski day in ${applicationName}": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "new",
+            "values": [
+              "Finish my ski day in ${applicationName}",
+              "Stop recording in ${applicationName}"
+            ]
+          }
+        },
+        "cs": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Ukonči lyžařský den v aplikaci ${applicationName}",
+              "Zastav záznam v aplikaci ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Get my stats from ${applicationName}": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "new",
+            "values": [
+              "Get my stats from ${applicationName}",
+              "How many runs in ${applicationName}"
+            ]
+          }
+        },
+        "cs": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Přečti mi statistiky z aplikace ${applicationName}",
+              "Kolik mám jízd v aplikaci ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Pause my recording in ${applicationName}": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "new",
+            "values": [
+              "Pause my recording in ${applicationName}",
+              "Pause ${applicationName}"
+            ]
+          }
+        },
+        "cs": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Pozastav záznam v aplikaci ${applicationName}",
+              "Pozastav ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Resume my recording in ${applicationName}": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "new",
+            "values": [
+              "Resume my recording in ${applicationName}",
+              "Resume ${applicationName}"
+            ]
+          }
+        },
+        "cs": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Pokračuj v záznamu v aplikaci ${applicationName}",
+              "Pokračuj v aplikaci ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Show ${resort} in ${applicationName}": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "new",
+            "values": [
+              "Show ${resort} in ${applicationName}",
+              "Open a resort map in ${applicationName}"
+            ]
+          }
+        },
+        "cs": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Zobraz ${resort} v aplikaci ${applicationName}",
+              "Otevři mapu areálu v aplikaci ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Start my ski day in ${applicationName}": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "new",
+            "values": [
+              "Start my ski day in ${applicationName}",
+              "Start recording in ${applicationName}"
+            ]
+          }
+        },
+        "cs": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Zahaj lyžařský den v aplikaci ${applicationName}",
+              "Spusť záznam v aplikaci ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

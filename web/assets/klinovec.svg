@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 340" preserveAspectRatio="xMidYMid slice">
+  <title>Winter morning on Klínovec</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#508ed6"/><stop offset=".37" stop-color="#abdbf8"/><stop offset=".6" stop-color="#ffd8b9"/><stop offset="1" stop-color="#fbe8cd"/>
+    </linearGradient>
+    <linearGradient id="snow" x2=".8" y2="1">
+      <stop stop-color="#fff5ea"/><stop offset=".32" stop-color="#e0f2ff"/><stop offset=".75" stop-color="#7ca8df"/><stop offset="1" stop-color="#5782ba"/>
+    </linearGradient>
+    <linearGradient id="forest" x2="0" y2="1">
+      <stop stop-color="#6192b4"/><stop offset="1" stop-color="#20477b"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#fff4e0" stop-opacity=".87"/><stop offset="1" stop-color="#ffe4ba" stop-opacity="0"/></radialGradient>
+    <g id="fir">
+      <path fill="currentColor" d="M0 -47 -7 -28 -4 -29 -11 -16 -6 -18 -14 -3 -3 -5 -3 0 2 0 2 -5 14 -3 6 -17 11 -16 4 -29 7 -28Z"/>
+      <path fill="#f3fbff" d="M0 -48 -8 -29 -4 -31 -10 -21 -3 -25 1 -34 6 -28 3 -37ZM-5 -18 -11 -7 -2 -12 0 -18 -4 -15M3 -22 5 -19 10 -16 5 -24Z"/>
+      <path fill="#aacbec" d="M-1 -32 -4 -22 0 -25 5 -20 2 -28ZM0 -16 -4 -8 2 -12 7 -9 3 -14Z"/>
+    </g>
+    <g id="grove">
+      <use xlink:href="#fir" transform="translate(0 6) scale(.71)"/>
+      <use xlink:href="#fir" transform="translate(14 0) scale(.84)"/>
+      <use xlink:href="#fir" transform="translate(27 4) scale(.59)"/>
+      <use xlink:href="#fir" transform="translate(38 5) scale(1.05)"/>
+      <use xlink:href="#fir" transform="translate(55 2) scale(.63)"/>
+      <use xlink:href="#fir" transform="translate(64 4) scale(.8)"/>
+    </g>
+    <g id="wood">
+      <use xlink:href="#grove"/><use xlink:href="#grove" x="76" y="2"/>
+      <use xlink:href="#grove" x="148" y="-3"/><use xlink:href="#grove" x="221" y="2"/>
+    </g>
+    <g id="chair">
+      <path d="M-5 0H6M1 0V10Q-9 12 -9 20V28M-10 27H11" stroke="#1b4469" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path fill="#1e466a" d="M-11 19Q-10 15 -7 15H8Q12 15 13 19L11 29H-11Z"/><path fill="#fba76a" d="M-10 19L-7 16H8L12 19Z"/>
+      <path fill="#6898b6" d="M-8 20H-4V25H-8ZM-2 20H3V25H-2ZM5 20H10V25H5Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h760v340H0z"/>
+  <circle cx="318" cy="147" r="141" fill="url(#glow)"/>
+  <circle cx="318" cy="147" r="35" fill="#fff7df"/>
+  <path fill="#fff" opacity=".54" d="M0 100Q49 93 75 99L129 101 233 79 183 94 197 94 48 109 0 110ZM523 99L618 87 640 88 760 72V81L680 87 701 89 564 100ZM180 130L252 126 221 123 295 121 248 131Z"/>
+  <path fill="#88a8cd" d="M0 158Q130 113 206 151L262 157Q313 180 400 151T613 165L760 125V340H0Z"/>
+  <path fill="#e1effc" opacity=".72" d="M0 175Q136 143 277 177L172 177 290 184 65 193 0 192Z"/>
+  <path fill="#7092b8" d="M0 151Q107 180 178 184T446 177L635 156 760 139V340H0Z"/>
+  <path fill="#5a82a7" d="M0 240C171 244 240 193 412 172S640 149 760 194V340H0Z"/>
+  <g color="#5c88ad">
+    <use xlink:href="#wood" transform="translate(172 221) rotate(-12) scale(.51 .47)"/>
+    <use xlink:href="#wood" transform="translate(319 190) rotate(-7) scale(.56 .42)"/>
+    <use xlink:href="#wood" transform="translate(584 165) rotate(5) scale(.63 .44)"/>
+  </g>
+  <!-- Telecom tower and the stone lookout on the plateau -->
+  <g transform="translate(491 0)">
+    <path d="M-2 30H2V112H-2Z" fill="#f2f6fa"/>
+    <path d="M-1 29H1V43H-1ZM-2 51H2V60H-2ZM-2 70H2V82H-2Z" fill="#d74851"/>
+    <path fill="#4a6486" d="M-5 87H5L9 172H-9Z"/>
+    <path fill="#fff1df" d="M-5 87H-1L-3 167H-9Z"/>
+    <path d="M-14 91H14V98L10 101H-10L-14 98ZM-18 105H18V113L9 118H-9L-18 113Z" fill="#355373"/>
+    <path d="M-14 89H14V92H-14ZM-20 103H20V107H-20ZM-16 115H16V118H-16Z" fill="#f0fafc"/>
+    <path stroke="#527592" stroke-width="2" d="M-13 82V92M9 85V90M-11 98V103M14 99V103M-13 123H12"/>
+  </g>
+  <g transform="translate(586 125)">
+    <path d="M-65 36V17H42V38Z" fill="#345875"/>
+    <path fill="#edf6fe" d="M-72 20L-58 6H21L43 20Z"/>
+    <path fill="#708da9" d="M-29 1L-14 16H-43Z"/>
+    <path fill="#f8e4cd" d="M-41 22H-36V29H-41ZM-50 22H-45V29H-50ZM-59 22H-54V29H-59ZM19 22H25V28H19ZM30 22H35V28H30Z"/>
+    <path fill="#58728b" d="M-8 -8H9L11 42H-11Z"/>
+    <path fill="#ffeac8" d="M-7 -8H-2L-3 36H-10Z"/>
+    <path d="M-11 -7V-17H11V-7Z" fill="#325373"/><path d="M-15 -16L0 -29 15 -16Z" fill="#ebf8ff"/>
+    <path fill="#fff1dc" d="M-8 -14H-5V-10H-8ZM-2 -14H2V-10H-2ZM6 -14H8V-10H6Z"/>
+    <path stroke="#e4eeff" stroke-width="2.5" d="M-12 -6H12M-10 12H10"/>
+  </g>
+  <path d="M0 269C140 249 277 213 423 176Q592 130 760 195V340H0Z" fill="url(#snow)"/>
+  <path d="M0 304C192 245 356 229 508 178C427 226 415 244 284 297L760 223V340H0Z" fill="#97bce6"/>
+  <path d="M436 203L545 181 383 225ZM403 248L620 201 492 244 660 223 531 256Z" fill="#f7fcff" opacity=".86"/>
+  <g color="#437499">
+    <use xlink:href="#wood" transform="translate(258 223) rotate(-14) scale(.71 .63)"/>
+    <use xlink:href="#grove" transform="translate(455 176) rotate(-5) scale(.62 .53)"/>
+    <use xlink:href="#wood" transform="translate(620 173) rotate(10) scale(.56 .63)"/>
+    <use xlink:href="#grove" transform="translate(611 186) rotate(16) scale(.78 .68)"/>
+  </g>
+  <path stroke="#31587a" stroke-width="2.2" d="M-10 76Q199 164 407 181M-10 66Q216 160 408 177" fill="none"/>
+  <use xlink:href="#chair" transform="translate(69 106) scale(1.6)"/>
+  <use xlink:href="#chair" transform="translate(200 146) scale(1.14)"/>
+  <use xlink:href="#chair" transform="translate(299 168) scale(.72)"/>
+  <path d="M0 161C116 186 166 232 238 241C319 254 378 252 462 290L760 267V340H0Z" fill="url(#forest)"/>
+  <g color="#325780">
+    <use xlink:href="#wood" transform="translate(-19 188) rotate(18) scale(1.02)"/>
+    <use xlink:href="#wood" transform="translate(180 249) rotate(5) scale(.76)"/>
+    <use xlink:href="#wood" transform="translate(653 229) rotate(-10) scale(1.3)"/>
+    <use xlink:href="#grove" transform="translate(585 264) rotate(-15) scale(1.2)"/>
+  </g>
+  <path d="M760 215Q643 219 526 294L340 340H760Z" fill="#6c94bf"/>
+  <g color="#1e436c">
+    <use xlink:href="#wood" transform="translate(541 297) rotate(-16) scale(1.3)"/>
+    <use xlink:href="#grove" transform="translate(680 295) scale(2.5)"/>
+    <use xlink:href="#fir" transform="translate(637 345) scale(2.9)"/>
+    <use xlink:href="#grove" transform="translate(460 345) scale(1.95)"/>
+    <use xlink:href="#wood" transform="translate(-42 276) rotate(12) scale(1.9)"/>
+  </g>
+</svg>

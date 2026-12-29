@@ -2,7 +2,7 @@
 
 The root page opens on Klínovec for a first visit. Use `/?resort=klinovec` for a permanent link, `/?resort=klinovec&lang=cs` for Czech or `/?resort=fc76f378a2` for Zermatt. Returning visitors see their last resort. The heart saves resorts in this browser.
 
-The footer links to [the English and Czech privacy policy](../web/privacy.html). It describes the deployment at slopes.shigure.fyi. If you self-host, check the logging, storage and third-party requests on your host and adjust both languages before publishing.
+The resort and directory footers link to [OpenSlopes on GitHub](https://github.com/Sh1gure/OpenSlopes) and [the English and Czech privacy policy](../web/privacy.html). The source link contacts GitHub only when opened. The policy describes the deployment at slopes.shigure.fyi. If you self-host, check the logging, storage and third-party requests on your host and adjust both languages before publishing.
 
 ## Trail map
 

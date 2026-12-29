@@ -87,6 +87,7 @@ try{
     await page.locator('#checked .valid').waitFor();
     await page.click('#browse');
     await country.waitFor();
+    assert.ok(await page.locator('#footer a[href="https://github.com/Sh1gure/OpenSlopes"]').isVisible());
     assert.equal(await country.inputValue(),'');
     assert.equal(await live.isChecked(),false);
     await country.selectOption('CZ');

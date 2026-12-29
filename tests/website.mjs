@@ -54,6 +54,11 @@ try{
   await expect('h1','Klínovec');await ready('.valid');await ready('.week');
   await ready('[data-row="3"] .state');await clean();
   await shot('desktop');
+  const project=page.locator('#footer a[href="https://github.com/Sh1gure/OpenSlopes"]');
+  assert.match(await project.innerText(),/Source on GitHub/);
+  assert.equal(await project.getAttribute('target'),'_blank');
+  assert.match(await project.getAttribute('rel'),/noopener noreferrer/);
+  assert.ok(requests.every(url=>!url.includes('github.com')),'The source link loads only on click');
   assert.equal(await page.locator('[data-day]').count(),7);
   assert.equal(await page.locator('.row').count(),31);
   assert.match(await text('.actual'),/°C/);
@@ -131,6 +136,7 @@ try{
   }
   await click('#language');await expect('#outlook-title','Předpověď');
   await shot('desktop-cs');
+  assert.match(await project.innerText(),/Zdrojový kód na GitHubu/);
   for(const [width,height] of [[1280,800],[1100,900],[985,740],[781,1024],[680,900],[390,844],[320,640]]){
     await page.setViewportSize({width,height});await clean();
     if(width===390)await shot('phone-cs');

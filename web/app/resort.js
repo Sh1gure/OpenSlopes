@@ -545,6 +545,7 @@ function footer(){
     <div>${link('https://open-meteo.com/',t('Weather by Open-Meteo','Počasí od Open-Meteo'))}
     <a target="_blank" rel="noopener" href="./assets/NOTICES.txt">${t('Data credits','Zdroje dat')}</a>
     <a href="./privacy.html${t('','#cs')}">${t('Privacy policy','Ochrana soukromí')}</a>
+    ${link('https://github.com/Sh1gure/OpenSlopes',t('Source on GitHub','Zdrojový kód na GitHubu'))}
     <a href="./tracker.html">${t('Open tracker','Otevřít záznamník')} ${icon('arrow',15)}</a></div>`;
 }
 
